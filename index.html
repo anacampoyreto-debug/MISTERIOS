@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Ubertas | Libro de los Misterios</title>
+  <style>
+    :root{
+      --paper:#f3e3bf;
+      --paper2:#fff4d8;
+      --ink:#312013;
+      --gold:#c99b45;
+      --dark:#171018;
+      --purple:#4d315f;
+      --purple-dark:#2d1d3a;
+      --shadow:rgba(0,0,0,.38);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top, rgba(188,132,255,.16), transparent 35%),
+        linear-gradient(135deg,#0a070b,#241329 55%,#080609);
+      color:var(--ink);
+      min-height:100vh;
+      padding:28px;
+    }
+
+    .library{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .hero{
+      background:
+        linear-gradient(rgba(8,5,12,.42), rgba(8,5,12,.76)),
+        url("biblioteca-ubertas.jpg");
+      background-size:cover;
+      background-position:center;
+      border:3px solid var(--gold);
+      border-radius:28px;
+      min-height:270px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:35px 20px;
+      box-shadow:0 18px 45px var(--shadow);
+      color:#fff4d6;
+      margin-bottom:26px;
+    }
+
+    .hero-box{
+      background:rgba(18,10,24,.76);
+      border:1px solid rgba(255,226,155,.55);
+      border-radius:22px;
+      padding:28px;
+      backdrop-filter: blur(2px);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(2rem, 5vw, 4.4rem);
+      letter-spacing:.5px;
+      text-shadow:0 3px 10px rgba(0,0,0,.55);
+    }
+
+    .subtitle{
+      margin:0;
+      font-size:clamp(1.1rem,2.5vw,1.6rem);
+      color:#ffe9aa;
+    }
+
+    .intro{
+      background:linear-gradient(180deg,var(--paper2),var(--paper));
+      border:2px solid var(--gold);
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 10px 30px var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .intro h2{
+      margin:0 0 8px;
+      font-size:2rem;
+    }
+
+    .intro p{
+      margin:0;
+      font-size:1.25rem;
+      font-weight:bold;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:18px;
+    }
+
+    @media(max-width:760px){
+      body{padding:14px;}
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff4d0,#ecd29b);
+      border:2px solid var(--gold);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 28px var(--shadow);
+    }
+
+    .card-header{
+      width:100%;
+      border:0;
+      background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+      color:#fff7d7;
+      padding:18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:1.1rem;
+      font-weight:bold;
+      cursor:pointer;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .card-header:hover{filter:brightness(1.08);}
+
+    .arrow{
+      transition:transform .25s ease;
+      font-size:1.2rem;
+    }
+
+    .card.open .arrow{transform:rotate(180deg);}
+
+    .card-content{
+      display:none;
+      padding:16px;
+    }
+
+    .card.open .card-content{display:block;}
+
+    details{
+      background:rgba(255,255,255,.46);
+      border:1px solid rgba(116,78,31,.25);
+      border-radius:14px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:bold;
+      color:#452653;
+      font-size:1rem;
+    }
+
+    .text{
+      margin-top:10px;
+      line-height:1.55;
+      font-size:.98rem;
+    }
+
+    .text ul, .text ol{
+      padding-left:22px;
+      margin:8px 0;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#4d315f;
+      color:#fff7d7;
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:.82rem;
+      margin:4px 4px 8px 0;
+    }
+
+    .quote{
+      background:#fff7dd;
+      border-left:5px solid var(--gold);
+      padding:12px;
+      border-radius:10px;
+      margin:10px 0;
+      font-style:italic;
+    }
+
+    .footer{
+      text-align:center;
+      color:#f5dfac;
+      margin:28px 0 8px;
+      font-size:.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="library">
+
+    <section class="hero">
+      <div class="hero-box">
+        <h1>📚 Biblioteca Ubertas</h1>
+        <p class="subtitle">Empieza la diversión</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>⚫ Libro de los Misterios y Leyendas</h2>
+      <p>🌙 Elige una historia, apaga un poco la luz y entra en el misterio.</p>
+    </section>
+
+    <section class="grid">
+
+      <!-- NOCHE DE LEYENDAS -->
+      <article class="card">
+        <button class="card-header">
+          <span>🌙 Noche de Leyendas</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Leyendas</span><span class="tag">Narración</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona elige una leyenda.</li>
+                <li>Se baja un poco la luz o se pone una lámpara tenue.</li>
+                <li>La persona cuenta la historia en 3-5 minutos.</li>
+                <li>Después todos responden: ¿creemos que pudo pasar?</li>
+                <li>Por último, cada uno propone una explicación realista o fantástica.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Leyendas preparadas</summary>
+            <div class="text">
+              <ul>
+                <li>La Santa Compaña.</li>
+                <li>El Hombre del Saco.</li>
+                <li>El Jinete sin Cabeza.</li>
+                <li>El Kraken.</li>
+                <li>El monstruo del Lago Ness.</li>
+                <li>Castillos encantados.</li>
+                <li>Leyendas de Sevilla.</li>
+                <li>Leyendas de Asturias.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preguntas finales</summary>
+            <div class="text">
+              <ul>
+                <li>¿Qué parte ha dado más miedo?</li>
+                <li>¿Qué explicación racional tendría?</li>
+                <li>¿Qué cambiarías para hacerla más inquietante?</li>
+                <li>¿Dónde podría ocurrir esta leyenda hoy?</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Variante teatral</summary>
+            <div class="text">
+              Cada jugador representa un personaje de la leyenda durante un minuto. Uno puede ser el narrador, otro la víctima, otro el testigo y otro el misterio.
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- EXPEDIENTE X -->
+      <article class="card">
+        <button class="card-header">
+          <span>🕵️ Expediente X Familiar</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Investigación</span><span class="tag">Teorías</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se elige un caso misterioso.</li>
+                <li>Una persona lee el resumen del caso.</li>
+                <li>Cada jugador propone una teoría.</li>
+                <li>Se vota la teoría más lógica.</li>
+                <li>Se vota la teoría más imaginativa.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Casos preparados</summary>
+            <div class="text">
+              <ul>
+                <li>El barco Mary Celeste.</li>
+                <li>El paso Dyatlov.</li>
+                <li>El Triángulo de las Bermudas.</li>
+                <li>Las líneas de Nazca.</li>
+                <li>La Atlántida.</li>
+                <li>Luces extrañas en el cielo.</li>
+                <li>Un pueblo abandonado.</li>
+                <li>Una desaparición en una estación de tren.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Plantilla de investigación</summary>
+            <div class="text">
+              <ul>
+                <li><strong>Qué pasó:</strong> resumen del caso.</li>
+                <li><strong>Quién estaba allí:</strong> posibles testigos.</li>
+                <li><strong>Pistas:</strong> datos importantes.</li>
+                <li><strong>Teoría racional:</strong> explicación posible.</li>
+                <li><strong>Teoría fantástica:</strong> explicación misteriosa.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Regla de oro</summary>
+            <div class="text">
+              No gana quien tenga la teoría más rara. Gana quien pueda explicarla mejor.
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- HISTORIA POR CAPITULOS -->
+      <article class="card">
+        <button class="card-header">
+          <span>🔦 Historia por Capítulos</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Creatividad</span><span class="tag">Historia familiar</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona empieza una historia misteriosa.</li>
+                <li>Cada jugador añade 2 o 3 frases.</li>
+                <li>La historia se detiene en un momento de suspense.</li>
+                <li>La siguiente semana se continúa desde ahí.</li>
+                <li>Podéis guardarla en una libreta o documento.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Comienzos preparados</summary>
+            <div class="text">
+              <ul>
+                <li>En un bosque de Asturias apareció una llave antigua.</li>
+                <li>En la Biblioteca Ubertas había un libro que nadie recordaba haber comprado.</li>
+                <li>Durante un viaje a Vigo, una puerta apareció dibujada en una pared.</li>
+                <li>Un futbolista encontró una carta escondida dentro de sus botas.</li>
+                <li>En una casa rural, cada noche sonaba una campana a las 3:13.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Reglas para que salga bien</summary>
+            <div class="text">
+              <ul>
+                <li>No cerrar la historia demasiado pronto.</li>
+                <li>Añadir detalles sensoriales: sonidos, olores, sombras, temperatura.</li>
+                <li>Dejar siempre una pregunta sin resolver.</li>
+                <li>No bloquear lo que inventó la persona anterior.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Finales posibles</summary>
+            <div class="text">
+              <ul>
+                <li>Final feliz.</li>
+                <li>Final inquietante.</li>
+                <li>Final con giro inesperado.</li>
+                <li>Final abierto para una segunda temporada.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- QUE HARIAS TU -->
+      <article class="card">
+        <button class="card-header">
+          <span>👻 ¿Qué harías tú?</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Decisiones</span><span class="tag">Miedo divertido</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Una persona lee una situación inquietante.</li>
+                <li>Cada jugador dice qué haría.</li>
+                <li>Luego se vota la respuesta más valiente.</li>
+                <li>Después se vota la respuesta más inteligente.</li>
+                <li>Finalmente se inventa qué pasaría después.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Escenarios preparados</summary>
+            <div class="text">
+              <ul>
+                <li>Estás solo en una casa rural y escuchas pasos en el piso de arriba.</li>
+                <li>El móvil se apaga, pero alguien te manda un mensaje desde tu propio número.</li>
+                <li>Ves una luz en mitad del bosque y parece moverse hacia ti.</li>
+                <li>Encuentras una puerta en tu casa que ayer no estaba.</li>
+                <li>Una foto familiar cambia cada vez que la miras.</li>
+                <li>En un hotel, el ascensor se detiene en una planta que no existe.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Preguntas extra</summary>
+            <div class="text">
+              <ul>
+                <li>¿Irías solo o pedirías ayuda?</li>
+                <li>¿Grabarías un vídeo o saldrías corriendo?</li>
+                <li>¿Qué objeto llevarías contigo?</li>
+                <li>¿Qué haría cada miembro de la familia?</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- HISTORIAS DE MIEDO EXPRESS -->
+      <article class="card">
+        <button class="card-header">
+          <span>🕯️ Historias de Miedo Express</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Rápido</span><span class="tag">Improvisación</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>Se eligen tres palabras al azar.</li>
+                <li>Una persona debe inventar una historia de miedo de 1 minuto.</li>
+                <li>Las tres palabras deben aparecer en la historia.</li>
+                <li>Los demás puntúan: miedo, creatividad y final.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Palabras misteriosas</summary>
+            <div class="text">
+              <ul>
+                <li>Llave, espejo, sótano.</li>
+                <li>Tren, niebla, maleta.</li>
+                <li>Biblioteca, reloj, sombra.</li>
+                <li>Estadio, botas, susurro.</li>
+                <li>Hotel, ascensor, carta.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Variante familiar</summary>
+            <div class="text">
+              Cada persona añade una frase. La historia debe durar exactamente 2 minutos y acabar con una frase inquietante.
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- MAPA DEL MISTERIO -->
+      <article class="card">
+        <button class="card-header">
+          <span>🗺️ Mapa del Misterio</span><span class="arrow">⌄</span>
+        </button>
+        <div class="card-content">
+          <span class="tag">Dibujo</span><span class="tag">Aventura</span>
+
+          <details>
+            <summary>Cómo se juega</summary>
+            <div class="text">
+              <ol>
+                <li>En un folio, dibujad un mapa inventado.</li>
+                <li>Añadid lugares misteriosos: bosque, castillo, cueva, lago, biblioteca.</li>
+                <li>Cada jugador coloca una pista en el mapa.</li>
+                <li>Después inventáis una misión para resolver el misterio.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary>Lugares para el mapa</summary>
+            <div class="text">
+              <ul>
+                <li>La biblioteca cerrada.</li>
+                <li>El puente de la niebla.</li>
+                <li>El estadio abandonado.</li>
+                <li>La estación sin trenes.</li>
+                <li>La casa de las ventanas encendidas.</li>
+                <li>La cueva de los ecos.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Objetivo del juego</summary>
+            <div class="text">
+              Resolver una misión: encontrar un objeto, descubrir quién dejó una pista, escapar de un lugar o abrir una puerta secreta.
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="footer">📚 Biblioteca Ubertas · Libro de los Misterios y Leyendas</p>
+
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      const btn = card.querySelector(".card-header");
+      btn.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>
